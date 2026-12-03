@@ -1,628 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Manjunatha H — Embedded Systems Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Manjunatha H | Embedded Systems Developer</title>
+<meta name="description" content="Manjunatha H - Embedded Systems Developer. Embedded C, PIC18, CAN, UART, I2C, SPI, RTOS and Embedded Linux projects."/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#0b0612;--bg2:#110d1e;--bg3:#1a1430;
-  --purple:#7c3aed;--purple2:#9d5ff3;--purple3:#c084fc;
-  --white:#f8f6ff;--muted:#9b8fbc;--border:#2a1f4a;
-  --cyan:#00d4ff;--green:#00e5a0;
-  --font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden;}
-::-webkit-scrollbar{width:4px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px;}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050a09;--card:rgba(9,18,16,.82);--line:#16352d;--g:#00e5a0;--a:#ffb020;--c:#00d4ff;--t:#e8f5f0;--m:#7fa396;--f:'Space Grotesk',sans-serif;--mo:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:var(--f);overflow-x:hidden;line-height:1.6}
+#pcb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,6,18,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;}
-.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
-.nav-logo{font-family:var(--mono);font-size:1rem;color:var(--purple3);}
-.nav-logo span{color:var(--white);}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.2s;}
-.nav-links a:hover{color:var(--purple3);}
-.nav-cta{background:var(--purple);color:#fff;border:none;padding:0.45rem 1.2rem;border-radius:6px;font-family:var(--font);font-size:0.82rem;font-weight:600;cursor:pointer;transition:background 0.2s;}
-.nav-cta:hover{background:var(--purple2);}
-@media(max-width:700px){.nav-links{display:none;}}
+main,nav,footer{position:relative;z-index:2}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,10,9,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ni{max-width:1100px;margin:auto;height:60px;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--mo);font-weight:700;color:var(--g);text-decoration:none}
+.nl{display:flex;gap:1.8rem;list-style:none}
+.nl a{color:var(--m);text-decoration:none;font-size:.85rem}.nl a:hover{color:var(--g)}
+.cta{background:var(--g);color:#031410;font-weight:700;font-size:.82rem;padding:.5rem 1.1rem;border-radius:6px;text-decoration:none}
+@media(max-width:760px){.nl{display:none}}
+section{padding:6rem 1.5rem}.w{max-width:1100px;margin:auto}
+.tag{font-family:var(--mo);color:var(--g);font-size:.78rem;margin-bottom:.6rem}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:.6rem}
+.sub{color:var(--m);margin-bottom:2.5rem;max-width:520px}
+/* hero */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:90px}
+.hg{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+@media(max-width:860px){.hg{grid-template-columns:1fr}}
+.open{display:inline-flex;gap:.5rem;align-items:center;font-family:var(--mo);font-size:.75rem;color:var(--g);border:1px solid var(--line);background:var(--card);border-radius:100px;padding:.35rem 1rem;margin-bottom:1.4rem}
+.open i{width:7px;height:7px;border-radius:50%;background:var(--g);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.2}}
+.hi{font-family:var(--mo);color:var(--m);font-size:.9rem}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;letter-spacing:-.03em;margin:.4rem 0 1rem}
+h1 span{color:transparent;-webkit-text-stroke:1.5px var(--g)}
+.type{font-family:var(--mo);font-size:1.05rem;color:var(--a);min-height:1.8rem;margin-bottom:1rem}
+.type b{display:inline-block;width:9px;height:1.1em;background:var(--a);vertical-align:-2px;animation:bl 1s infinite}
+.lead{color:var(--m);max-width:520px;margin-bottom:1.8rem}.lead strong{color:var(--t)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.b1,.b2{padding:.75rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9rem}
+.b1{background:var(--g);color:#031410}.b2{border:1px solid var(--line);color:var(--t);background:var(--card)}.b2:hover{border-color:var(--g);color:var(--g)}
+.soc{display:flex;gap:1.2rem;font-family:var(--mo);font-size:.8rem}.soc a{color:var(--m);text-decoration:none}.soc a:hover{color:var(--a)}
+/* profile window */
+.win{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 0 50px rgba(0,229,160,.08)}
+.wb{display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);font-family:var(--mo);font-size:.72rem;color:var(--m)}
+.wb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.wb i:nth-child(2){background:#febc2e}.wb i:nth-child(3){background:#28c840}.wb span{margin-left:.6rem}
+.wc{padding:1.6rem;text-align:center}
+.ph{width:170px;height:170px;border-radius:50%;margin:0 auto 1rem;padding:4px;background:conic-gradient(var(--g),var(--c),var(--a),var(--g))}
+.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg);background:#0b1512}
+.wc h3{font-family:var(--mo);color:var(--g)}.wc p{font-size:.78rem;color:var(--m)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:1rem}
+.chips span,.pill{font-family:var(--mo);font-size:.7rem;padding:.2rem .6rem;border:1px solid var(--line);border-radius:4px;color:var(--c)}
+/* ticker */
+.tk{overflow:hidden;border-block:1px solid var(--line);background:rgba(5,10,9,.9);padding:.8rem 0;position:relative;z-index:2}
+.tk div{display:flex;gap:3rem;width:max-content;font-family:var(--mo);font-size:.8rem;color:var(--m);animation:sc 28s linear infinite}
+.tk b{color:var(--g)}
+@keyframes sc{to{transform:translateX(-50%)}}
+/* about */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+@media(max-width:800px){.ag{grid-template-columns:1fr}}
+.ag p{color:var(--m);margin-bottom:1rem}.ag strong{color:var(--t)}
+.code{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem;font-family:var(--mo);font-size:.82rem;color:var(--m);white-space:pre-wrap;margin-bottom:1rem}
+.code em{color:var(--a);font-style:normal}.code u{color:var(--g);text-decoration:none}
+.info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem 1.4rem}
+.info div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.info div:last-child{border:0}.info span{color:var(--m)}.info b{font-weight:500;text-align:right}
+/* skills */
+.sg,.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.sk:hover,.pc:hover{border-color:var(--g)}
+.sk h3{display:flex;justify-content:space-between;font-size:1.05rem;margin-bottom:.9rem}.sk h3 i{font-family:var(--mo);font-size:.75rem;color:var(--a);font-style:normal}
+.sk .row{display:flex;flex-wrap:wrap;gap:.4rem}
+.sk .row span{font-family:var(--mo);font-size:.75rem;padding:.25rem .7rem;border-radius:100px;border:1px solid var(--line);color:var(--t)}
+.sk .row .ln{color:var(--a);border-color:rgba(255,176,32,.4)}
+/* projects */
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vis{height:130px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mo);font-size:.72rem;color:var(--g);background:rgba(0,229,160,.04);text-align:center;padding:.5rem}
+.vis .n{border:1px solid var(--g);padding:.4rem .6rem;border-radius:4px}.vis .bus{width:34px;height:2px;background:var(--a);margin:0 -1px}
+.vis pre{text-align:left;line-height:1.5;color:var(--g)}
+.pb{padding:1.3rem;display:flex;flex-direction:column;flex:1}
+.pn{font-family:var(--mo);font-size:.7rem;color:var(--a)}
+.pb h3{font-size:1.1rem;margin:.3rem 0 .5rem}.pb p{font-size:.86rem;color:var(--m);margin-bottom:.9rem}
+.tp{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.pb a{margin-top:auto;color:var(--g);font-weight:700;font-size:.84rem;text-decoration:none}.pb a:hover{color:var(--a)}
+/* timeline */
+.tl{max-width:700px;border-left:2px solid var(--line);margin-left:8px}
+.ti{position:relative;padding:0 0 2rem 2rem}
+.ti::before{content:'';position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+.ti.nx::before{border-color:var(--a);background:var(--a)}
+.ti small{font-family:var(--mo);color:var(--g);font-size:.75rem}.ti h3{font-size:1.05rem}.ti em{display:block;font-style:normal;color:var(--a);font-size:.8rem;margin:.1rem 0 .3rem}.ti p{color:var(--m);font-size:.88rem}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+@media(max-width:800px){.cg{grid-template-columns:1fr}}
+.cl{display:flex;gap:1rem;align-items:center;padding:.9rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--t);margin-bottom:.7rem;font-size:.9rem}
+.cl:hover{border-color:var(--g)}.cl b{width:38px;height:38px;border-radius:8px;background:rgba(0,229,160,.12);color:var(--g);display:grid;place-items:center;font-family:var(--mo);font-size:.8rem;flex-shrink:0}
+form{display:flex;flex-direction:column;gap:.9rem}
+label{font-family:var(--mo);font-size:.75rem;color:var(--m);display:flex;flex-direction:column;gap:.35rem}
+input,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem;color:var(--t);font:inherit;resize:none}
+textarea{height:110px}input:focus,textarea:focus{border-color:var(--g)}
+button.b1{border:0;cursor:pointer;font-family:var(--f)}
+footer{border-top:1px solid var(--line);background:rgba(5,10,9,.92);text-align:center;padding:2rem 1rem;font-size:.8rem;color:var(--m)}footer b{font-family:var(--mo);color:var(--g)}
+.rv{opacity:0;transform:translateY(16px);transition:.6s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,10,8,.15),rgba(3,10,8,.3)),radial-gradient(ellipse at 50% 35%,transparent 25%,rgba(2,6,5,.85) 100%)}
+body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,200,90,.08) 50%,transparent 58%);background-size:250% 100%;animation:sw 14s linear infinite}
+@keyframes sw{from{background-position:150% 0}to{background-position:-50% 0}}
+section:not(#home){background:rgba(3,10,8,.42)}h2,.sub,.ag p,.ti p,.ti h3,.tag{text-shadow:0 2px 14px #000,0 0 3px #000}#hud{position:fixed;right:14px;bottom:12px;z-index:60;font-family:var(--mo);font-size:.68rem;color:var(--g);background:rgba(5,10,9,.75);border:1px solid var(--line);padding:.3rem .7rem;border-radius:6px;pointer-events:none;max-width:70vw}
+#home{background:linear-gradient(90deg,rgba(3,10,8,.8),rgba(3,10,8,.2))}
+.chip{position:relative;width:min(340px,100%);margin:auto;padding:0 36px}
+.chip::before,.chip::after{content:'';position:absolute;top:26px;bottom:26px;width:28px;background:repeating-linear-gradient(180deg,#d4d8db 0 11px,transparent 11px 24px);border-radius:2px;box-shadow:0 0 8px rgba(255,255,255,.12)}
+.chip::before{left:8px}.chip::after{right:8px}
+.cb{position:relative;background:linear-gradient(160deg,#1a2522,#070d0b);border:1px solid #2c4d42;border-radius:14px;padding:2rem 1.3rem 1.4rem;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.09)}
+.dot{position:absolute;top:12px;left:12px;width:9px;height:9px;border-radius:50%;background:#0b1512;box-shadow:inset 0 1px 2px #000,0 0 0 1px #2c4d42}
+.pn2{position:absolute;top:9px;right:14px;font-family:var(--mo);font-size:.62rem;color:#5b8072}
+.ph{width:200px;height:200px;border-radius:16px;margin:0 auto 1rem;padding:3px;background:linear-gradient(135deg,var(--g),var(--c) 50%,var(--a));box-shadow:0 0 34px rgba(0,229,160,.28)}
+.ph img{width:100%;height:100%;border-radius:13px;object-fit:cover;object-position:center 20%;display:block;border:0;background:#0b1512}
+.cb h3{font-size:1.25rem;color:var(--t);font-family:var(--f)}.cb p{font-size:.82rem;color:var(--m)}
+.stat{display:inline-flex;gap:.5rem;align-items:center;font-family:var(--mo);font-size:.72rem;color:var(--g);margin:.7rem 0 .2rem}
+.led{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:bl 1.6s infinite}
+</style></head><body>
+<canvas id="pcb" aria-hidden="true"></canvas><div id="hud" aria-hidden="true"></div>
+<nav><div class="ni"><a class="logo" href="#home">&lt;MH/&gt;</a>
+<ul class="nl"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="cta" href="#contact">Let's Connect</a></div></nav>
+<main>
+<section id="home"><div class="w hg">
+<div>
+<div class="open"><i></i>OPEN TO EMBEDDED SYSTEMS ROLES</div>
+<div class="hi">Hello, world! I'm</div>
+<h1>Manjunatha H<br/><span>Embedded Dev.</span></h1>
+<div class="type"><span id="tw"></span><b></b></div>
+<p class="lead">I build things at the <strong>bit level</strong>. EEE graduate with hands-on Embedded C, <strong>UART · I2C · SPI · CAN · RTOS</strong> and Linux Internals, proven on real PIC18 automotive projects.</p>
+<div class="btns"><a class="b1" href="#projects">Explore Projects</a><a class="b2" href="resume.pdf" download>Download Resume</a></div>
+<div class="soc"><a href="https://github.com/Manju735" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/hmanjunatha" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:manjunathah735@gmail.com">Email</a></div>
+</div>
+<div class="chip"><div class="cb"><i class="dot"></i><span class="pn2">U1 · MH-01</span>
+<div class="ph"><img src="photo.jpg" onerror="this.onerror=null;this.src='https://github.com/Manju735.png?size=500'" alt="Manjunatha H"/></div>
+<h3>Manjunatha H</h3><p>Embedded Systems Developer</p>
+<div class="stat"><i class="led"></i>OPEN TO WORK · Bengaluru</div>
+<div class="chips"><span>Embedded C</span><span>PIC18</span><span>CAN</span><span>RTOS</span><span>Linux</span></div></div></div>
+</div></section>
 
-/* HERO */
-#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 2rem;}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.3;}
-.hero-glow{position:absolute;top:-200px;left:40%;width:700px;height:700px;background:radial-gradient(circle,rgba(124,58,237,0.2) 0%,transparent 70%);pointer-events:none;}
-.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;padding-top:60px;display:grid;grid-template-columns:1fr auto;gap:4rem;align-items:center;width:100%;}
-@media(max-width:860px){.hero-inner{grid-template-columns:1fr;}.hero-photo-wrap{display:none;}}
-.hero-left{}
-.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);border-radius:100px;padding:0.35rem 1rem;font-size:0.78rem;font-family:var(--mono);color:var(--purple3);margin-bottom:1.5rem;}
-.hero-tag::before{content:'';width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
-h1.hero-name{font-size:clamp(2.4rem,5vw,4.5rem);font-weight:700;line-height:1.05;letter-spacing:-0.02em;margin-bottom:0.5rem;}
-.line1{color:var(--white);}
-.line2{color:transparent;-webkit-text-stroke:1.5px var(--purple2);}
-.hero-role{font-family:var(--mono);font-size:0.9rem;color:var(--purple3);margin-bottom:1.2rem;letter-spacing:0.05em;}
-.hero-desc{font-size:1rem;color:var(--muted);max-width:500px;line-height:1.75;margin-bottom:2rem;}
-.hero-desc strong{color:var(--white);}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
-.btn-primary{background:var(--purple);color:#fff;padding:0.75rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;display:inline-block;}
-.btn-primary:hover{background:var(--purple2);transform:translateY(-2px);}
-.btn-outline{background:transparent;color:var(--white);padding:0.75rem 1.8rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.9rem;border:1px solid var(--border);transition:all 0.2s;display:inline-block;}
-.btn-outline:hover{border-color:var(--purple);color:var(--purple3);}
-.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;}
-.stat-num{font-size:1.8rem;font-weight:700;color:var(--white);font-family:var(--mono);}
-.stat-label{font-size:0.72rem;color:var(--muted);margin-top:0.2rem;letter-spacing:0.06em;}
+<div class="tk" aria-hidden="true"><div><span><b>▸</b> EMBEDDED C</span><span><b>▸</b> PIC18 MCU</span><span><b>▸</b> CAN PROTOCOL</span><span><b>▸</b> UART / SPI / I2C</span><span><b>▸</b> RTOS</span><span><b>▸</b> EMBEDDED LINUX</span><span><b>▸</b> EMBEDDED C</span><span><b>▸</b> PIC18 MCU</span><span><b>▸</b> CAN PROTOCOL</span><span><b>▸</b> UART / SPI / I2C</span><span><b>▸</b> RTOS</span><span><b>▸</b> EMBEDDED LINUX</span></div></div>
 
-/* PHOTO */
-.hero-photo-wrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem;}
-.photo-ring{width:230px;height:230px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--purple),var(--purple3),var(--cyan));position:relative;}
-.photo-ring::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple3),var(--cyan));opacity:0.25;filter:blur(10px);}
-.photo-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid var(--bg);}
-.photo-inner img{width:100%;height:100%;object-fit:cover;}
-.photo-badge{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:0.6rem 1.2rem;font-family:var(--mono);font-size:0.75rem;text-align:center;}
-.photo-badge .pb-name{color:var(--white);font-weight:700;font-size:0.85rem;}
-.photo-badge .pb-role{color:var(--purple3);margin-top:0.15rem;}
-.photo-badge .pb-status{color:var(--green);margin-top:0.15rem;font-size:0.7rem;}
+<section id="about"><div class="w">
+<div class="tag">01 / about me</div><h2>Beyond the Code.</h2><p class="sub">Understanding how software connects with hardware.</p>
+<div class="ag rv"><div>
+<p>I'm <strong>Manjunatha H</strong>, an Embedded Systems Developer from Bengaluru with a B.E. in Electrical &amp; Electronics Engineering from Jain Institute of Technology, Davanagere.</p>
+<p>I like the place where hardware and software meet, where <strong>every byte counts</strong>. My C projects cover file I/O, bitwise operations, binary parsing and memory management.</p>
+<p>I completed <strong>UART, I2C, SPI, CAN and RTOS</strong> and used them in PIC18 projects: a <strong>CAN-based automotive dashboard</strong> and a <strong>Car Black Box</strong>. I have also worked through Embedded Linux and Linux Internals.</p>
+</div>
+<div class="info">
+<div><span>Education</span><b>B.E. EEE</b></div><div><span>College</span><b>JIT Davanagere</b></div>
+<div><span>Training</span><b>Emertxe Certified Embedded Professional</b></div>
+<div><span>Location</span><b>Bengaluru, India</b></div><div><span>Language</span><b>Embedded C</b></div>
+<div><span>Email</span><b>manjunathah735@gmail.com</b></div></div>
+</div></div></section>
 
-/* SECTIONS */
-section{padding:6rem 2rem;}
-.section-inner{max-width:1100px;margin:0 auto;}
-.section-tag{font-family:var(--mono);font-size:0.75rem;color:var(--purple3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;}
-.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--white);margin-bottom:1rem;letter-spacing:-0.02em;}
-.section-sub{color:var(--muted);font-size:1rem;max-width:540px;line-height:1.7;margin-bottom:3rem;}
-.divider{width:48px;height:3px;background:var(--purple);border-radius:2px;margin-bottom:3rem;}
+<section id="skills"><div class="w">
+<div class="tag">02 / technical expertise</div><h2>My Engineering Toolkit.</h2><p class="sub">Core technologies explored through training and projects.</p>
+<div class="sg rv">
+<div class="sk"><h3>Programming<i>01</i></h3><div class="row"><span>Embedded C</span><span>C++</span><span>Data Structures</span><span>Bitwise Ops</span><span>Memory Mgmt</span></div></div>
+<div class="sk"><h3>Communication<i>02</i></h3><div class="row"><span>UART</span><span>I2C</span><span>SPI</span><span>CAN Bus</span></div></div>
+<div class="sk"><h3>Microcontrollers<i>03</i></h3><div class="row"><span>PIC18</span><span>GPIO</span><span>ADC</span><span>Timers</span><span>Interrupts</span><span>LCD</span><span>EEPROM</span><span>RTC</span></div></div>
+<div class="sk"><h3>RTOS<i>04</i></h3><div class="row"><span>FreeRTOS</span><span>Tasks</span><span>Scheduling</span><span>Synchronization</span></div></div>
+<div class="sk"><h3>Linux Systems<i>05</i></h3><div class="row"><span>Embedded Linux</span><span>Linux Internals</span><span>Kernel</span><span>Shell</span><span>File I/O</span></div></div>
+<div class="sk"><h3>Tools<i>06</i></h3><div class="row"><span>GCC</span><span>GDB</span><span>VS Code</span><span>Git</span><span>GitHub</span><span class="ln">Learning: ARM Cortex-M</span></div></div>
+</div></div></section>
 
-/* ABOUT */
-#about{background:var(--bg2);}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-@media(max-width:768px){.about-grid{grid-template-columns:1fr;}}
-.about-card{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:2rem;}
-.about-card h3{font-size:0.85rem;color:var(--purple3);font-family:var(--mono);margin-bottom:1.2rem;letter-spacing:0.05em;}
-.info-row{display:flex;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;gap:1rem;}
-.info-row:last-child{border-bottom:none;}
-.info-label{color:var(--muted);white-space:nowrap;}
-.info-val{color:var(--white);font-weight:500;text-align:right;}
-.about-text p{color:var(--muted);line-height:1.8;font-size:0.95rem;margin-bottom:1rem;}
-.about-text p strong{color:var(--white);}
+<section id="projects"><div class="w">
+<div class="tag">03 / selected engineering work</div><h2>From Concept to Implementation.</h2><p class="sub">Practical projects across firmware, protocols and system-level C.</p>
+<div class="pg">
+<div class="pc rv"><div class="vis"><span class="n">ECU 1</span><span class="bus"></span><span class="n">CAN BUS</span><span class="bus"></span><span class="n">ECU 3</span></div><div class="pb"><div class="pn">PROJECT_01 · AUTOMOTIVE EMBEDDED</div><h3>CAN-Based Automotive Dashboard</h3><p>A 3-ECU instrument cluster on PIC18 sharing speed, gear, RPM and turn-indicator data over CAN, shown on a 16x2 LCD with indicator LEDs and a buzzer.</p><div class="tp"><span class="pill">Embedded C</span><span class="pill">PIC18</span><span class="pill">CAN</span><span class="pill">ADC</span><span class="pill">LCD</span></div><a href="https://github.com/Manju735/can_based_automative_dashboard" target="_blank" rel="noopener">Explore Repository ↗</a></div></div>
+<div class="pc rv"><div class="vis"><pre>10:42:07 GEAR 3
+10:42:19 COLLISION
+10:43:01 GEAR 4
+&gt; EEPROM LOG SAVED</pre></div><div class="pb"><div class="pn">PROJECT_02 · EVENT DATA RECORDER</div><h3>Car Black Box</h3><p>PIC18 black box that timestamps gear shifts and collisions with a DS1307 RTC and logs them to external EEPROM. On-device menu to view, download over UART and clear logs.</p><div class="tp"><span class="pill">Embedded C</span><span class="pill">I2C</span><span class="pill">UART</span><span class="pill">RTC</span><span class="pill">EEPROM</span></div><a href="https://github.com/Manju735/Car_Black_Box_Reference" target="_blank" rel="noopener">Explore Repository ↗</a></div></div>
+<div class="pc rv"><div class="vis"><pre>"embedded" → 
+ file1.c, file4.c
+ O(1) hash lookup</pre></div><div class="pb"><div class="pn">PROJECT_03 · DATA STRUCTURES</div><h3>Inverted Search Engine</h3><p>Builds an inverted index with hash tables and linked lists so keyword searches across many files run in O(1) instead of scanning every file.</p><div class="tp"><span class="pill">C</span><span class="pill">Hash Tables</span><span class="pill">Linked Lists</span><span class="pill">File Handling</span></div><a href="https://github.com/Manju735/inverted_project" target="_blank" rel="noopener">Explore Repository ↗</a></div></div>
+<div class="pc rv"><div class="vis"><pre>10110101 01001110
+10110100 01001111
+      ↑ LSB swapped</pre></div><div class="pb"><div class="pn">PROJECT_04 · BIT-LEVEL PROGRAMMING</div><h3>LSB Steganography</h3><p>Hides secret files inside BMP images by replacing the least significant bit of each pixel byte, with full metadata encoding and decoding.</p><div class="tp"><span class="pill">Embedded C</span><span class="pill">Bitwise</span><span class="pill">Binary I/O</span><span class="pill">CLI</span></div><a href="https://github.com/Manju735/Steganograpy" target="_blank" rel="noopener">Explore Repository ↗</a></div></div>
+<div class="pc rv"><div class="vis"><pre>ADD  SEARCH
+EDIT DELETE
+&gt; contacts.csv</pre></div><div class="pb"><div class="pn">PROJECT_05 · DATA MANAGEMENT</div><h3>Address Book</h3><p>CLI contact manager with validation for name, phone and email. Data is saved to file with File I/O, in pure C without any database.</p><div class="tp"><span class="pill">C</span><span class="pill">Structs</span><span class="pill">File I/O</span><span class="pill">String Ops</span></div><a href="https://github.com/Manju735/address-book-project" target="_blank" rel="noopener">Explore Repository ↗</a></div></div>
+<div class="pc rv"><div class="vis"><pre>fseek(fp, -128, SEEK_END);
+fread(&amp;tag, 128, 1, fp);
+TAG|Title|Artist|Album</pre></div><div class="pb"><div class="pn">PROJECT_06 · BINARY PARSING</div><h3>MP3 Tag Reader</h3><p>Reads ID3 metadata (title, artist, album, year, genre) by seeking to the last 128 bytes of an MP3 and mapping fixed-size fields to a struct.</p><div class="tp"><span class="pill">C</span><span class="pill">fseek / fread</span><span class="pill">Struct Mapping</span></div><a href="https://github.com/Manju735/Mp3_tag_reader" target="_blank" rel="noopener">Explore Repository ↗</a></div></div>
+<div class="pc rv"><div class="vis"><pre>99999999999999
++ 99999999999999
+= 199999999999998</pre></div><div class="pb"><div class="pn">PROJECT_07 · ARBITRARY PRECISION</div><h3>Arbitrary Precision Calculator</h3><p>Adds, subtracts and multiplies integers of unlimited size using linked lists, well beyond standard data type limits.</p><div class="tp"><span class="pill">C</span><span class="pill">Linked Lists</span><span class="pill">Dynamic Memory</span><span class="pill">GCC</span></div><a href="https://github.com/Manju735/APC" target="_blank" rel="noopener">Explore Repository ↗</a></div></div>
+</div></div></section>
 
-/* SKILLS */
-#skills{background:var(--bg);}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
-.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color 0.2s;}
-.skill-card:hover{border-color:var(--purple);}
-.skill-card-title{font-size:0.75rem;font-family:var(--mono);color:var(--purple3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem;}
-.skill-card-title::before{content:'';width:6px;height:6px;background:var(--purple);border-radius:50%;}
-.skill-item{margin-bottom:1rem;}
-.skill-name{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--white);margin-bottom:0.4rem;}
-.skill-pct{color:var(--muted);font-family:var(--mono);font-size:0.75rem;}
-.skill-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
-.skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--purple3));}
-.badge-row{display:flex;flex-wrap:wrap;gap:0.5rem;}
-.badge{padding:0.3rem 0.8rem;border-radius:100px;font-size:0.75rem;font-weight:600;font-family:var(--mono);}
-.badge-learn{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);color:var(--purple3);}
-.badge-done{background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.35);color:var(--green);}
-.badge-tool{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:var(--cyan);}
+<section id="journey"><div class="w">
+<div class="tag">04 / my journey</div><h2>Learning. Building. Growing.</h2><p class="sub">From circuits to firmware.</p>
+<div class="tl rv">
+<div class="ti"><small>2022 – 2025</small><h3>B.E. Electrical &amp; Electronics Engineering</h3><em>Jain Institute of Technology, Davanagere</em><p>Electronics, digital systems and microcontrollers: a strong foundation in how hardware works.</p></div>
+<div class="ti"><small>2024 – 2025</small><h3>Embedded C, Linux and C Projects</h3><em>Self-driven learning</em><p>Pointers, memory, bitwise operations and file I/O, applied in Steganography, Address Book, MP3 Tag Reader, Inverted Search and APC.</p></div>
+<div class="ti"><small>Dec 2025 – Present</small><h3>Emertxe Information Technologies</h3><em>Emertxe Certified Embedded Professional · Spot Award, Jan 2026</em><p>UART, I2C, SPI, CAN, RTOS, Embedded Linux and Linux Kernel, used in two PIC18 automotive projects.</p></div>
+<div class="ti nx"><small>Next</small><h3>Embedded Systems / Firmware Engineer</h3><em>Open to work · Bengaluru &amp; Remote</em><p>Ready to join an embedded team with strong C fundamentals and protocol experience. Studying ARM Cortex-M on the side.</p></div>
+</div></div></section>
 
-/* PROJECTS */
-#projects{background:var(--bg2);}
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
-.project-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.25s;display:flex;flex-direction:column;}
-.project-card:hover{border-color:var(--purple);transform:translateY(-4px);}
-.project-top{padding:1.5rem 1.5rem 0;}
-.project-num{font-family:var(--mono);font-size:0.7rem;color:var(--purple);letter-spacing:0.1em;margin-bottom:0.8rem;}
-.project-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:0.8rem;}
-.icon-purple{background:rgba(124,58,237,0.2);}
-.icon-cyan{background:rgba(0,212,255,0.1);}
-.icon-green{background:rgba(0,229,160,0.1);}
-.project-title{font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:0.6rem;}
-.project-desc{color:var(--muted);font-size:0.87rem;line-height:1.7;margin-bottom:1rem;}
-.project-tech{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem;}
-.tech-pill{background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:0.72rem;font-family:var(--mono);padding:0.2rem 0.6rem;border-radius:4px;}
-.project-bottom{padding:1rem 1.5rem 1.5rem;border-top:1px solid var(--border);margin-top:auto;}
-.project-link{color:var(--purple3);text-decoration:none;font-size:0.82rem;font-weight:600;transition:color 0.2s;}
-.project-link:hover{color:var(--white);}
-
-/* TIMELINE */
-#timeline{background:var(--bg);}
-.timeline{position:relative;max-width:680px;}
-.timeline::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--border);}
-.tl-item{position:relative;padding-left:56px;margin-bottom:2.5rem;}
-.tl-dot{position:absolute;left:10px;top:4px;width:18px;height:18px;border-radius:50%;border:2px solid var(--purple);background:var(--bg);display:flex;align-items:center;justify-content:center;}
-.tl-dot-inner{width:8px;height:8px;background:var(--purple);border-radius:50%;}
-.tl-date{font-family:var(--mono);font-size:0.72rem;color:var(--purple3);letter-spacing:0.08em;margin-bottom:0.4rem;}
-.tl-title{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:0.3rem;}
-.tl-sub{font-size:0.82rem;color:var(--muted);margin-bottom:0.4rem;}
-.tl-desc{font-size:0.84rem;color:var(--muted);line-height:1.65;}
-
-/* BLOG */
-#blog{background:var(--bg2);}
-.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
-.blog-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all 0.2s;}
-.blog-card:hover{border-color:var(--purple);transform:translateY(-3px);}
-.blog-tag{display:inline-block;background:rgba(124,58,237,0.15);color:var(--purple3);font-size:0.72rem;font-family:var(--mono);padding:0.2rem 0.7rem;border-radius:4px;margin-bottom:0.8rem;}
-.blog-title{font-size:0.95rem;font-weight:600;color:var(--white);margin-bottom:0.5rem;line-height:1.4;}
-.blog-excerpt{font-size:0.82rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;}
-.blog-meta{font-size:0.72rem;color:var(--muted);font-family:var(--mono);display:flex;justify-content:space-between;}
-
-/* CONTACT */
-#contact{background:var(--bg);}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-@media(max-width:768px){.contact-grid{grid-template-columns:1fr;}}
-.contact-link{display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--white);margin-bottom:0.8rem;transition:all 0.2s;}
-.contact-link:hover{border-color:var(--purple);background:var(--bg3);}
-.contact-icon{width:40px;height:40px;background:rgba(124,58,237,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;font-weight:700;color:var(--purple3);}
-.contact-info-text{font-size:0.78rem;color:var(--muted);}
-.contact-info-val{font-size:0.88rem;color:var(--white);font-weight:500;}
-.contact-form{display:flex;flex-direction:column;gap:1rem;}
-.form-group{display:flex;flex-direction:column;gap:0.4rem;}
-.form-group label{font-size:0.78rem;color:var(--muted);font-family:var(--mono);}
-.form-group input,.form-group textarea{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:0.75rem 1rem;color:var(--white);font-family:var(--font);font-size:0.9rem;outline:none;transition:border-color 0.2s;resize:none;}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--purple);}
-.form-group textarea{height:110px;}
-.form-submit{background:var(--purple);color:#fff;border:none;padding:0.85rem;border-radius:8px;font-family:var(--font);font-size:0.95rem;font-weight:600;cursor:pointer;transition:background 0.2s;}
-.form-submit:hover{background:var(--purple2);}
-
-/* RESUME SECTION */
-#resume{background:var(--bg2);}
-.resume-box{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center;max-width:560px;margin:0 auto;}
-.resume-icon{font-size:3rem;margin-bottom:1rem;}
-.resume-box h3{font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:0.8rem;}
-.resume-box p{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:2rem;}
-.resume-btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--purple);color:#fff;padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all 0.2s;}
-.resume-btn:hover{background:var(--purple2);transform:translateY(-2px);}
-.resume-note{margin-top:1rem;font-size:0.78rem;color:var(--muted);font-family:var(--mono);}
-
-/* FOOTER */
-footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;}
-.footer-logo{font-family:var(--mono);color:var(--purple3);font-size:0.9rem;margin-bottom:0.5rem;}
-.footer-copy{font-size:0.78rem;color:var(--muted);}
-
-/* ANIMATIONS */
-.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
-.fade-up.visible{opacity:1;transform:translateY(0);}
-</style>
-</head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <div class="nav-logo"><span>manju</span>.dev</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#timeline">Journey</a></li>
-      <li><a href="#blog">Posts</a></li>
-      <li><a href="#resume">Resume</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-tag">🟢 Open to Embedded Systems Roles</div>
-      <h1 class="hero-name">
-        <div class="line1">Manjunatha H</div>
-        <div class="line2">Embedded Dev.</div>
-      </h1>
-      <div class="hero-role">// Embedded C · C++ · Embedded Linux · RTOS · EEE Engineer</div>
-      <p class="hero-desc">
-        I build things at the <strong>bit level</strong>. Passionate about low-level C programming, memory management, and hardware-software interaction. Hands-on with <strong>UART · I2C · SPI · CAN · RTOS</strong> and Linux Internals, with real automotive projects on PIC18.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn-primary">View My Projects</a>
-        <a href="resume.pdf" download class="btn-outline">⬇ Download Resume</a>
-        <a href="https://github.com/Manju735" target="_blank" class="btn-outline">GitHub ↗</a>
-      </div>
-      <div class="hero-stats">
-        <div><div class="stat-num">7</div><div class="stat-label">PROJECTS BUILT</div></div>
-        <div><div class="stat-num">C</div><div class="stat-label">PRIMARY LANGUAGE</div></div>
-        <div><div class="stat-num">4+</div><div class="stat-label">PROTOCOLS COMPLETED</div></div>
-        <div><div class="stat-num">∞</div><div class="stat-label">CURIOSITY</div></div>
-      </div>
-    </div>
-    <!-- PHOTO: uses your GitHub profile picture. Replace the src with photo.jpg to use your own file. -->
-    <div class="hero-photo-wrap">
-      <div class="photo-ring">
-        <div class="photo-inner">
-          <img src="https://github.com/Manju735.png?size=460" alt="Manjunatha H"/>
-        </div>
-      </div>
-      <div class="photo-badge">
-        <div class="pb-name">Manjunatha H</div>
-        <div class="pb-role">Embedded Systems Dev</div>
-        <div class="pb-status">🟢 Open to Work</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-inner">
-    <div class="section-tag">01 // about</div>
-    <h2 class="section-title">Who I Am</h2>
-    <div class="divider"></div>
-    <div class="about-grid">
-      <div class="about-text fade-up">
-        <p>I'm <strong>Manjunatha H</strong>, an Embedded Systems Developer from Bengaluru, India. I hold a B.E. in Electrical & Electronics Engineering from Jain Institute of Technology, Davanagere.</p>
-        <p>My passion lives at the intersection of hardware and software — where every <strong>byte counts</strong> and every bit has a purpose. I love understanding how things work at the lowest level.</p>
-        <p>I've built real projects in C that touch file I/O, bitwise operations, binary parsing, and memory management. I've completed <strong>UART, I2C, SPI, CAN and RTOS</strong>, and put them to work in PIC18 projects like a <strong>CAN-based automotive dashboard</strong> and a <strong>Car Black Box</strong>.</p>
-        <p>I've also worked through Linux basics, Embedded Linux and <strong>Linux Internals / Kernel</strong>. I don't wait for a classroom — I pick a concept, break it down, and build something with it.</p>
-      </div>
-      <div class="about-card fade-up">
-        <h3>// quick_info.c</h3>
-        <div class="info-row"><span class="info-label">Name</span><span class="info-val">Manjunatha H</span></div>
-        <div class="info-row"><span class="info-label">Role</span><span class="info-val">Embedded Systems Dev</span></div>
-        <div class="info-row"><span class="info-label">Education</span><span class="info-val">B.E. EEE</span></div>
-        <div class="info-row"><span class="info-label">College</span><span class="info-val">JIT Davanagere</span></div>
-        <div class="info-row"><span class="info-label">Location</span><span class="info-val">Bengaluru, India</span></div>
-        <div class="info-row"><span class="info-label">Language</span><span class="info-val">Embedded C</span></div>
-        <div class="info-row"><span class="info-label">Email</span><span class="info-val">manjunathah735@gmail.com</span></div>
-        <div class="info-row"><span class="info-label">Status</span><span class="info-val" style="color:var(--green);">🟢 Open to Work</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-inner">
-    <div class="section-tag">02 // skills</div>
-    <h2 class="section-title">What I Know</h2>
-    <div class="divider"></div>
-    <div class="skills-grid">
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Core Skills</div>
-        <div class="skill-item"><div class="skill-name"><span>Embedded C</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>C++</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>Data Structures (C)</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>Bitwise Operations</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>Memory Management</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Protocols & RTOS</div>
-        <div class="skill-item"><div class="skill-name"><span>UART</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>I2C</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>SPI</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>CAN Bus</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>RTOS (FreeRTOS)</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Systems & Linux</div>
-        <div class="skill-item"><div class="skill-name"><span>Embedded Linux</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>Linux Internals / Kernel</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>Linux Basics & Shell</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>File I/O in C</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>GCC / GDB</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-        <div class="skill-item"><div class="skill-name"><span>Git & GitHub</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Completed</div>
-        <div class="badge-row" style="margin-bottom:1.2rem;">
-          <span class="badge badge-done">✓ UART</span>
-          <span class="badge badge-done">✓ I2C</span>
-          <span class="badge badge-done">✓ SPI</span>
-          <span class="badge badge-done">✓ CAN Bus</span>
-          <span class="badge badge-done">✓ RTOS</span>
-          <span class="badge badge-done">✓ Embedded Linux</span>
-          <span class="badge badge-done">✓ Linux Internals</span>
-        </div>
-        <div class="skill-card-title">Currently Learning</div>
-        <div class="badge-row" style="margin-bottom:1.2rem;">
-          <span class="badge badge-learn">ARM Cortex-M</span>
-        </div>
-        <div class="skill-card-title">Tools</div>
-        <div class="badge-row">
-          <span class="badge badge-tool">GCC</span>
-          <span class="badge badge-tool">GDB</span>
-          <span class="badge badge-tool">VS Code</span>
-          <span class="badge badge-tool">Git</span>
-          <span class="badge badge-tool">GitHub</span>
-          <span class="badge badge-tool">Linux</span>
-          <span class="badge badge-tool">Shell</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-inner">
-    <div class="section-tag">03 // projects</div>
-    <h2 class="section-title">What I've Built</h2>
-    <div class="divider"></div>
-    <div class="projects-grid">
-
-      <!-- PROJECT 1 -->
-      <div class="project-card fade-up">
-        <div class="project-top">
-          <div class="project-num">PROJECT_01</div>
-          <div class="project-icon icon-green">🚗</div>
-          <div class="project-title">CAN-Based Automotive Dashboard</div>
-          <p class="project-desc">A 3-ECU instrument cluster on PIC18 microcontrollers exchanging live speed, gear, RPM and turn-indicator data over the CAN bus. A dedicated node renders it all on a 16x2 LCD dashboard, with turn-signal LEDs and a buzzer.</p>
-          <div class="project-tech">
-            <span class="tech-pill">Embedded C</span>
-            <span class="tech-pill">CAN Protocol</span>
-            <span class="tech-pill">PIC18</span>
-            <span class="tech-pill">ADC</span>
-            <span class="tech-pill">LCD</span>
-          </div>
-        </div>
-        <div class="project-bottom"><a href="https://github.com/Manju735/can_based_automative_dashboard" target="_blank" class="project-link">View on GitHub ↗</a></div>
-      </div>
-
-      <!-- PROJECT 2 -->
-      <div class="project-card fade-up">
-        <div class="project-top">
-          <div class="project-num">PROJECT_02</div>
-          <div class="project-icon icon-green">📦</div>
-          <div class="project-title">Car Black Box (Event Data Recorder)</div>
-          <p class="project-desc">A PIC18-based automotive black box that timestamps every gear-shift and collision event using a DS1307 RTC and permanently logs it to external EEPROM. An on-device menu lets you view, download (over UART) and clear the logs.</p>
-          <div class="project-tech">
-            <span class="tech-pill">Embedded C</span>
-            <span class="tech-pill">I2C</span>
-            <span class="tech-pill">UART</span>
-            <span class="tech-pill">RTC</span>
-            <span class="tech-pill">EEPROM</span>
-            <span class="tech-pill">State Machine</span>
-          </div>
-        </div>
-        <div class="project-bottom"><a href="https://github.com/Manju735/Car_Black_Box_Reference" target="_blank" class="project-link">View on GitHub ↗</a></div>
-      </div>
-
-      <!-- PROJECT 3 -->
-      <div class="project-card fade-up">
-        <div class="project-top">
-          <div class="project-num">PROJECT_03</div>
-          <div class="project-icon icon-purple">🔍</div>
-          <div class="project-title">Inverted Search Engine</div>
-          <p class="project-desc">A high-performance search engine in C — just like how Google indexes the web. Builds an inverted index using Hash Tables & Linked Lists so keyword searches across thousands of files happen in O(1) time instead of scanning every file.</p>
-          <div class="project-tech">
-            <span class="tech-pill">C</span>
-            <span class="tech-pill">Hash Tables</span>
-            <span class="tech-pill">Linked Lists</span>
-            <span class="tech-pill">Dynamic Memory</span>
-            <span class="tech-pill">File Handling</span>
-            <span class="tech-pill">Modular Code</span>
-          </div>
-        </div>
-        <div class="project-bottom"><a href="https://github.com/Manju735/inverted_project" target="_blank" class="project-link">View on GitHub ↗</a></div>
-      </div>
-
-      <!-- PROJECT 4 -->
-      <div class="project-card fade-up">
-        <div class="project-top">
-          <div class="project-num">PROJECT_04</div>
-          <div class="project-icon icon-purple">🔐</div>
-          <div class="project-title">LSB Steganography</div>
-          <p class="project-desc">Hides secret messages inside BMP images by replacing the Least Significant Bit of every pixel byte. Completely invisible to the human eye. Supports any file extension with full metadata encoding and decoding.</p>
-          <div class="project-tech">
-            <span class="tech-pill">Embedded C</span>
-            <span class="tech-pill">Bitwise Ops</span>
-            <span class="tech-pill">Binary File I/O</span>
-            <span class="tech-pill">Structs</span>
-            <span class="tech-pill">CLI Args</span>
-          </div>
-        </div>
-        <div class="project-bottom"><a href="https://github.com/Manju735/Steganograpy" target="_blank" class="project-link">View on GitHub ↗</a></div>
-      </div>
-
-      <!-- PROJECT 5 -->
-      <div class="project-card fade-up">
-        <div class="project-top">
-          <div class="project-num">PROJECT_05</div>
-          <div class="project-icon icon-cyan">📒</div>
-          <div class="project-title">Address Book</div>
-          <p class="project-desc">Full CLI contact management system — add, search, edit, delete contacts with name, phone & email validation. Data persisted to file using File I/O. No database, no libraries — pure C from scratch.</p>
-          <div class="project-tech">
-            <span class="tech-pill">C</span>
-            <span class="tech-pill">Structs & Arrays</span>
-            <span class="tech-pill">File Handling</span>
-            <span class="tech-pill">String Ops</span>
-            <span class="tech-pill">Modular Code</span>
-          </div>
-        </div>
-        <div class="project-bottom"><a href="https://github.com/Manju735/address-book-project" target="_blank" class="project-link">View on GitHub ↗</a></div>
-      </div>
-
-      <!-- PROJECT 6 -->
-      <div class="project-card fade-up">
-        <div class="project-top">
-          <div class="project-num">PROJECT_06</div>
-          <div class="project-icon icon-green">🎵</div>
-          <div class="project-title">MP3 Tag Reader</div>
-          <p class="project-desc">Binary file parser that reads ID3 metadata from MP3 files — title, artist, album, year, genre. Directly seeks to the last 128 bytes and reads fixed-size fields. No external libraries, pure binary parsing.</p>
-          <div class="project-tech">
-            <span class="tech-pill">C</span>
-            <span class="tech-pill">Binary Parsing</span>
-            <span class="tech-pill">fseek / fread</span>
-            <span class="tech-pill">Struct Mapping</span>
-          </div>
-        </div>
-        <div class="project-bottom"><a href="https://github.com/Manju735/Mp3_tag_reader" target="_blank" class="project-link">View on GitHub ↗</a></div>
-      </div>
-
-      <!-- PROJECT 7 -->
-      <div class="project-card fade-up">
-        <div class="project-top">
-          <div class="project-num">PROJECT_07</div>
-          <div class="project-icon icon-cyan">🔢</div>
-          <div class="project-title">Arbitrary Precision Calculator (APC)</div>
-          <p class="project-desc">A calculator that performs arithmetic on integers of unlimited size using Linked Lists — addition, subtraction and multiplication on numbers far beyond standard data type limits, built with clean modular code and shared headers.</p>
-          <div class="project-tech">
-            <span class="tech-pill">C</span>
-            <span class="tech-pill">Linked Lists</span>
-            <span class="tech-pill">Dynamic Memory</span>
-            <span class="tech-pill">Modular Design</span>
-            <span class="tech-pill">GCC</span>
-          </div>
-        </div>
-        <div class="project-bottom"><a href="https://github.com/Manju735/APC" target="_blank" class="project-link">View on GitHub ↗</a></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- TIMELINE -->
-<section id="timeline">
-  <div class="section-inner">
-    <div class="section-tag">04 // journey</div>
-    <h2 class="section-title">My Road So Far</h2>
-    <div class="divider"></div>
-    <div class="timeline">
-      <div class="tl-item fade-up">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-date">2022 — 2025</div>
-        <div class="tl-title">B.E. Electrical & Electronics Engineering</div>
-        <div class="tl-sub">Jain Institute of Technology, Davanagere</div>
-        <div class="tl-desc">Core electronics, digital systems, circuit analysis, microcontrollers. Strong foundation in how hardware works at the circuit level.</div>
-      </div>
-      <div class="tl-item fade-up">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-date">2024</div>
-        <div class="tl-title">Embedded C & Linux Deep Dive</div>
-        <div class="tl-sub">Self-driven Learning</div>
-        <div class="tl-desc">Mastered Embedded C — pointers, memory management, bitwise operations, file I/O, structs, and modular programming. Picked up Linux basics and shell scripting.</div>
-      </div>
-      <div class="tl-item fade-up">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-date">2025</div>
-        <div class="tl-title">Built Real Projects in C</div>
-        <div class="tl-sub">LSB Steganography · Address Book · MP3 Tag Reader · Inverted Search · APC</div>
-        <div class="tl-desc">Applied every concept into real working projects — bitwise manipulation, binary file parsing, CLI systems, data structures, modular code architecture.</div>
-      </div>
-      <div class="tl-item fade-up">
-        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
-        <div class="tl-date">Dec 2025 — Present</div>
-        <div class="tl-title">Embedded Training at Emertxe — Protocols, RTOS & Linux</div>
-        <div class="tl-sub">UART · I2C · SPI · CAN · RTOS · Embedded Linux · Linux Kernel</div>
-        <div class="tl-desc">Professional training at Emertxe Information Technologies (Emertxe Certified Embedded Professional, Spot Award — Jan 2026). Finished the communication protocols used in real embedded products and the Linux stack from basics to internals. Put them to work in two PIC18 automotive projects: a CAN-based dashboard and a Car Black Box.</div>
-      </div>
-      <div class="tl-item fade-up">
-        <div class="tl-dot" style="border-color:var(--green)"><div class="tl-dot-inner" style="background:var(--green)"></div></div>
-        <div class="tl-date" style="color:var(--green)">Next 🚀</div>
-        <div class="tl-title">Embedded Systems / Firmware Engineer</div>
-        <div class="tl-sub">Open to Work — Bengaluru & Remote</div>
-        <div class="tl-desc">Ready to contribute to a real embedded team with strong C fundamentals, protocol experience and a mindset that treats every byte as important. Currently studying ARM Cortex-M on the side.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BLOG -->
-<section id="blog">
-  <div class="section-inner">
-    <div class="section-tag">05 // posts</div>
-    <h2 class="section-title">Things I've Shared</h2>
-    <div class="divider"></div>
-    <div class="blog-grid">
-      <div class="blog-card fade-up">
-        <span class="blog-tag">Steganography</span>
-        <div class="blog-title">I changed 1 bit per pixel — and hid a secret message inside an image</div>
-        <div class="blog-excerpt">Real low-level magic is quiet. I replaced the LSB of every pixel byte and nobody could see the difference — but the data was right there...</div>
-        <div class="blog-meta"><span>Embedded C · Bitwise</span><span>LinkedIn</span></div>
-      </div>
-      <div class="blog-card fade-up">
-        <span class="blog-tag">Address Book</span>
-        <div class="blog-title">No frameworks. No database. Just me, C, and a blank terminal.</div>
-        <div class="blog-excerpt">I built an Address Book from absolute zero — because I wanted to FEEL what real data management looks like at the code level...</div>
-        <div class="blog-meta"><span>C · File I/O · Structs</span><span>LinkedIn</span></div>
-      </div>
-      <div class="blog-card fade-up">
-        <span class="blog-tag">MP3 Parser</span>
-        <div class="blog-title">Your music player knows the song name. But your MP3 is just bytes.</div>
-        <div class="blog-excerpt">Inside every MP3, the last 128 bytes follow the ID3 structure. I built a C program that reads them directly — no libraries, no shortcuts...</div>
-        <div class="blog-meta"><span>C · Binary Parsing</span><span>LinkedIn</span></div>
-      </div>
-      <div class="blog-card fade-up">
-        <span class="blog-tag">Learning</span>
-        <div class="blog-title">I don't have a job yet. But every single day I'm doing this.</div>
-        <div class="blog-excerpt">UART. I2C. SPI. CAN. Nobody taught me this in college. I learned it because embedded systems is what I want to do. Not because I have to...</div>
-        <div class="blog-meta"><span>UART · I2C · SPI · CAN</span><span>LinkedIn</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- RESUME -->
-<section id="resume">
-  <div class="section-inner">
-    <div class="section-tag">06 // resume</div>
-    <h2 class="section-title">Download Resume</h2>
-    <div class="divider"></div>
-    <div class="resume-box fade-up">
-      <div class="resume-icon">📄</div>
-      <h3>Manjunatha H — Resume</h3>
-      <p>Embedded Systems Developer | Embedded C | C++ | Embedded Linux | CAN · UART · I2C · SPI · RTOS<br/>B.E. EEE — Jain Institute of Technology, Davanagere<br/>Open to Embedded Systems / Firmware Engineer roles</p>
-      <a href="resume.pdf" download class="resume-btn">⬇ Download Resume (PDF)</a>
-      <div class="resume-note">// Click to download · PDF format</div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="section-tag">07 // contact</div>
-    <h2 class="section-title">Let's Connect</h2>
-    <div class="divider"></div>
-    <div class="contact-grid">
-      <div>
-        <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;margin-bottom:2rem;">Actively looking for Embedded Systems / Firmware Engineer roles. If you're hiring or just want to talk embedded — reach out!</p>
-        <a href="mailto:manjunathah735@gmail.com" class="contact-link">
-          <div class="contact-icon">✉</div>
-          <div><div class="contact-info-text">Email</div><div class="contact-info-val">manjunathah735@gmail.com</div></div>
-        </a>
-        <a href="https://github.com/Manju735" target="_blank" class="contact-link">
-          <div class="contact-icon">GH</div>
-          <div><div class="contact-info-text">GitHub</div><div class="contact-info-val">github.com/Manju735</div></div>
-        </a>
-        <a href="https://linkedin.com/in/hmanjunatha" target="_blank" class="contact-link">
-          <div class="contact-icon">in</div>
-          <div><div class="contact-info-text">LinkedIn</div><div class="contact-info-val">linkedin.com/in/hmanjunatha</div></div>
-        </a>
-        <a href="resume.pdf" download class="contact-link">
-          <div class="contact-icon">⬇</div>
-          <div><div class="contact-info-text">Resume</div><div class="contact-info-val">Download PDF</div></div>
-        </a>
-      </div>
-      <div class="contact-form">
-        <div class="form-group"><label>// your_name</label><input type="text" placeholder="Your name"/></div>
-        <div class="form-group"><label>// your_email</label><input type="email" placeholder="Your email"/></div>
-        <div class="form-group"><label>// message</label><textarea placeholder="Hey Manju, I'd like to connect about..."></textarea></div>
-        <button class="form-submit">Send Message →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div style="max-width:1100px;margin:0 auto;">
-    <div class="footer-logo">manju.dev</div>
-    <div class="footer-copy">Manjunatha H © 2026 · Built with HTML · CSS · passion for low-level systems</div>
-  </div>
-</footer>
-
+<section id="contact"><div class="w">
+<div class="tag">05 / let's connect</div><h2>Have an Engineering Opportunity?</h2><p class="sub">I'm looking for Embedded Systems / Firmware Engineer roles. If you're hiring, get in touch.</p>
+<div class="cg rv"><div>
+<a class="cl" href="mailto:manjunathah735@gmail.com"><b>@</b>manjunathah735@gmail.com</a>
+<a class="cl" href="https://github.com/Manju735" target="_blank" rel="noopener"><b>GH</b>github.com/Manju735</a>
+<a class="cl" href="https://linkedin.com/in/hmanjunatha" target="_blank" rel="noopener"><b>in</b>linkedin.com/in/hmanjunatha</a>
+<a class="cl" href="resume.pdf" download><b>PDF</b>Download Resume</a></div>
+<form id="f"><label>Your name<input id="n" required/></label><label>Your email<input id="e" type="email" required/></label><label>Message<textarea id="m" required placeholder="Hi Manju, I'd like to talk about..."></textarea></label><button class="b1" type="submit">Send Message</button></form>
+</div></div></section>
+</main>
+<footer><b>&lt;MH/&gt;</b><br/>© 2026 Manjunatha H · Low-level code. Real-world systems.</footer>
 <script>
-const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
-},{threshold:0.1});
-document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
-</script>
-</body>
-</html>
+/* Multi-scene embedded background: scroll-driven scenes + floating components */
+(function(){
+const c=document.getElementById('pcb'),M=c.getContext('2d');let x=M,W=0,H=0,seed=1;const R=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)};
+function path(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1])}
+function trace(p,w){x.lineJoin=x.lineCap='round';
+x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=w+3;path(p);x.stroke();
+x.strokeStyle='#b88f38';x.lineWidth=w;path(p);x.stroke();
+x.strokeStyle='rgba(255,230,150,.65)';x.lineWidth=Math.max(.8,w*.3);path(p);x.stroke()}
+function pad(px,py,r,hole){const g=x.createRadialGradient(px-r*.3,py-r*.3,r*.1,px,py,r);g.addColorStop(0,'#ffe9a6');g.addColorStop(1,'#a97a26');
+x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.3);x.fill();
+if(hole){x.fillStyle='#020d0a';x.beginPath();x.arc(px,py,r*.42,0,6.3);x.fill()}}
+function bus(x0,y0,o,n,gap,w){const l1=60+R()*220,d=26+R()*60,l2=80+R()*280,sg=R()<.5?1:-1;
+for(let i=0;i<n;i++){const k=i*gap;let p=!o?[[x0,y0+k],[x0+l1,y0+k],[x0+l1+d,y0+k+d*sg],[x0+l1+d+l2,y0+k+d*sg]]:[[x0+k,y0],[x0+k,y0+l1],[x0+k+d*sg,y0+l1+d],[x0+k+d*sg,y0+l1+d+l2]];
+trace(p,w);pad(p[0][0],p[0][1],w*1.9,R()<.5);pad(p[3][0],p[3][1],w*1.9,R()<.5)}}
+function pin(a,b,w,h){const g=x.createLinearGradient(a,b,a+w,b+h);g.addColorStop(0,'#f2f4f6');g.addColorStop(1,'#8b9197');x.fillStyle=g;x.fillRect(a,b,w,h)}
+function chip(cx,cy,w,h,np,lab,fs,quad,nt){x.save();x.translate(cx,cy);
+const pl=w*.13,pw=Math.max(1.6,w/np/2.3);
+for(let i=0;i<np;i++){const t=-w/2+w*(i+.5)/np,u=-h/2+h*(i+.5)/np;
+if(quad){pin(t-pw/2,-h/2-pl,pw,pl);pin(t-pw/2,h/2,pw,pl)}
+pin(-w/2-pl,u-pw/2,pl,pw);pin(w/2,u-pw/2,pl,pw);
+if(!nt&&i%2==0){const L=24+R()*60;trace([[-w/2-pl,u],[-w/2-pl-L,u]],pw*1.1);trace([[w/2+pl,u],[w/2+pl+L,u]],pw*1.1)}}
+x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=30;x.shadowOffsetY=10;
+const g=x.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,'#2a3034');g.addColorStop(.5,'#111517');g.addColorStop(1,'#07090a');
+x.fillStyle=g;rr(-w/2,-h/2,w,h,w*.03);x.fill();x.shadowColor='transparent';
+x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1;rr(-w/2+.5,-h/2+.5,w-1,h-1,w*.03);x.stroke();
+x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.moveTo(-w/2,-h/2);x.lineTo(w/2,-h/2);x.lineTo(-w/2,h/2);x.fill();
+x.fillStyle='#050607';x.beginPath();x.arc(-w/2+w*.12,-h/2+h*.14,w*.035,0,6.3);x.fill();
+x.fillStyle='#9aa1a8';x.font=`${fs}px monospace`;x.textAlign='center';x.fillText(lab,0,fs*.3);
+x.fillStyle='#6c7379';x.font=`${fs*.7}px monospace`;x.fillText('MICROCHIP · 2026',0,fs*1.6);x.restore()}
+function smd(px,py,l,wd,rot,res){x.save();x.translate(px,py);x.rotate(rot);
+x.fillStyle='#c9a24a';x.fillRect(-l*.8,-wd*.75,l*.55,wd*1.5);x.fillRect(l*.25,-wd*.75,l*.55,wd*1.5);
+x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=6;x.shadowOffsetY=2;
+x.fillStyle=res?'#121212':'#a98d68';x.fillRect(-l/2,-wd/2,l,wd);x.shadowColor='transparent';
+x.fillStyle='#d6dade';x.fillRect(-l/2,-wd/2,l*.2,wd);x.fillRect(l*.3,-wd/2,l*.2,wd);x.restore()}
+function elco(px,py,r){x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=24;x.shadowOffsetY=8;
+let g=x.createRadialGradient(px-r*.3,py-r*.3,r*.1,px,py,r);g.addColorStop(0,'#e9ecef');g.addColorStop(1,'#6e757c');
+x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.3);x.fill();x.shadowColor='transparent';
+g=x.createRadialGradient(px,py,r*.1,px,py,r*.8);g.addColorStop(0,'#2d3236');g.addColorStop(1,'#0b0d0e');
+x.fillStyle=g;x.beginPath();x.arc(px,py,r*.8,0,6.3);x.fill();
+x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=1;x.beginPath();x.moveTo(px-r*.5,py);x.lineTo(px+r*.5,py);x.moveTo(px,py-r*.5);x.lineTo(px,py+r*.5);x.stroke();x.restore()}
+function xtal(px,py,w,h){x.save();x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=18;x.shadowOffsetY=6;
+const g=x.createLinearGradient(px,py-h/2,px,py+h/2);g.addColorStop(0,'#eef0f2');g.addColorStop(.5,'#a9afb5');g.addColorStop(1,'#70777e');
+x.fillStyle=g;rr(px-w/2,py-h/2,w,h,h*.45);x.fill();x.shadowColor='transparent';
+x.fillStyle='#4a5056';x.font=`${h*.34}px monospace`;x.textAlign='center';x.fillText('16.000',px,py+h*.12);x.restore()}
+function header(px,py,n,s){for(let i=0;i<n;i++){const a=px+i*s*1.7;x.fillStyle='#1a1d1f';x.fillRect(a-s*.8,py-s*.8,s*1.6,s*1.6);pad(a,py,s*.6,true)}}
+function glow(px,py,r,col){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
+const labs=['PIC18F4580','MCP2551','STM32F103','DS1307','24LC512','ATmega328'];
+const PAL=[['#052a20','#0b4030','#031a1b'],['#04152e','#0a2c5e','#030c1d'],['#1a0a33','#33145e','#0d0620'],['#0b0b0d','#1b1c21','#050506'],['#2a0709','#4a0c10','#150305']];
+const TY=['b','b','s','h','b','b'],NM=['MCU board · PCB macro','SoC board · PCB macro','Logic analyzer · UART I2C SPI CAN','Flash memory dump · 0x0800_0000','Dev board · PCB macro','Power board · PCB macro'],N=TY.length;
+const base=(Date.now()%2147483000)+1;seed=base;
+for(let i=PAL.length-1;i>0;i--){const j=(R()*(i+1))|0;[PAL[i],PAL[j]]=[PAL[j],PAL[i]]}
+const tc=document.createElement('canvas'),hud=document.getElementById('hud'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mk=h=>{const o=document.createElement('canvas');o.width=W+80;o.height=Math.round(h);return o};
+function blit(dst,blur,al){const d=dst.getContext('2d');d.save();d.filter=blur?`blur(${blur}px)`:'none';d.globalAlpha=al;d.drawImage(tc,0,0);d.restore();x=M}
+function sub(dst,sc,blur,al,nb,nc,ns,ne){tc.width=dst.width;tc.height=dst.height;x=tc.getContext('2d');
+const w=tc.width,h=tc.height,k=w*h/1.24e6;
+for(let i=0;i<nb*k;i++)bus(R()*w,R()*h,R()<.5?0:1,4+R()*8|0,9*sc+R()*3,2.1*sc);
+for(let i=0;i<nc*k;i++){const big=i==0,cw=(big?230:130+R()*60)*sc;chip(R()*w,R()*h,cw,cw*(big?1:.7),big?11:7,labs[(R()*6)|0],cw*.07,big)}
+for(let i=0;i<ns*k;i++)smd(R()*w,R()*h,(10+R()*5)*sc,(5+R()*2)*sc,R()<.5?0:1.5708,R()<.4);
+for(let i=0;i<ne*k;i++)elco(R()*w,R()*h,(16+R()*10)*sc);
+if(sc>1.2){for(let i=0;i<2*k;i++){xtal(R()*w,R()*h,60*sc,24*sc);header(R()*w*.8,R()*h,8,7*sc)}}
+for(let i=0;i<4*k;i++)glow(R()*w,R()*h,70*sc,i%2?'rgba(0,229,160,.16)':'rgba(255,176,32,.16)');
+blit(dst,blur,al)}
+function board(p){const b=mk(H*1.4),f=mk(H*1.9),d=b.getContext('2d');
+const g=d.createLinearGradient(0,0,b.width,b.height);p.forEach((c,i)=>g.addColorStop(i/2,c));d.fillStyle=g;d.fillRect(0,0,b.width,b.height);
+for(let i=0;i<b.width*b.height/80;i++){d.fillStyle=`rgba(${R()<.5?'255,255,255':'0,0,0'},${R()*.05})`;d.fillRect(R()*b.width,R()*b.height,1.6,1.6)}
+sub(b,.7,5,.6,7,3,26,2);sub(b,1,1.6,.85,7,3,40,3);sub(f,1.5,0,.95,5,2,24,2);return{b,f}}
+function hexl(o,fs,bl,al){tc.width=o.width;tc.height=o.height;x=tc.getContext('2d');x.font=fs+'px monospace';x.textBaseline='top';
+const cw=fs*24,cols=Math.ceil(o.width/cw);
+for(let r=0,y=0;y<o.height;r++,y+=fs*1.6)for(let ci=0;ci<cols;ci++){const x0=ci*cw;
+x.fillStyle='rgba(0,229,160,.4)';x.fillText('0x'+((0x08000000+r*8+ci*4096)>>>0).toString(16).toUpperCase().padStart(8,'0'),x0,y);
+for(let k=0;k<8;k++){const q=R();x.fillStyle=q<.06?'#ffb020':q<.12?'#00d4ff':'rgba(160,230,205,.55)';x.fillText(((R()*256)|0).toString(16).toUpperCase().padStart(2,'0'),x0+fs*(7+k*1.9),y)}}
+blit(o,bl,al)}
+function hexs(){const b=mk(H*1.4),f=mk(H*1.9);
+for(const o of[b,f]){const d=o.getContext('2d'),g=d.createLinearGradient(0,0,0,o.height);g.addColorStop(0,'#020b0a');g.addColorStop(1,'#03141a');d.fillStyle=g;d.fillRect(0,0,o.width,o.height)}
+hexl(b,26,4,.4);hexl(b,15,1.4,.5);hexl(f,13,0,.9);return{b,f}}
+function scopeBg(){const b=mk(H),d=b.getContext('2d'),g=d.createRadialGradient(b.width/2,H/2,50,b.width/2,H/2,b.width*.7);
+g.addColorStop(0,'#0a2228');g.addColorStop(1,'#020a0c');d.fillStyle=g;d.fillRect(0,0,b.width,H);
+d.strokeStyle='rgba(0,229,160,.1)';d.lineWidth=1;
+for(let i=0;i<=10;i++){const a=i*b.width/10;d.beginPath();d.moveTo(a,0);d.lineTo(a,H);d.stroke()}
+for(let i=0;i<=8;i++){const a=i*H/8;d.beginPath();d.moveTo(0,a);d.lineTo(b.width,a);d.stroke()}
+d.strokeStyle='rgba(0,229,160,.28)';d.beginPath();d.moveTo(b.width/2,0);d.lineTo(b.width/2,H);d.moveTo(0,H/2);d.lineTo(b.width,H/2);d.stroke();
+return{b,f:null,live:1}}
+function wave(lv,y,amp,bw,off,col,lab){const n=lv.length,i0=Math.floor(off/bw),p0=-(off%bw)-40;
+M.strokeStyle=col;M.shadowColor=col;M.shadowBlur=12;M.beginPath();
+let pv=lv[((i0%n)+n)%n];M.moveTo(p0,y-pv*amp);
+for(let k=0,px=p0;px<W+bw;k++,px+=bw){const v=lv[(((i0+k)%n)+n)%n];M.lineTo(px,y-pv*amp);M.lineTo(px,y-v*amp);M.lineTo(px+bw,y-v*amp);pv=v}
+M.stroke();M.shadowBlur=0;if(lab){M.fillStyle=col;M.font='12px monospace';M.fillText(lab,24,y-amp-8)}}
+const U=[1,1,0,1,0,1,1,0,0,1,1,1,1,1],SDA=[1,0,0,1,1,0,1,0,1,1,0,0],MO=[1,0,1,1,0,0,1,0],CB=[1,1,0,1,0,0,1,0,1,1,0,0,1,0];
+function scope(al,t){M.save();M.globalAlpha=al;M.lineWidth=2.2;M.lineJoin='round';const o=t*80,bw=Math.max(34,W/26);
+wave(U,H*.2,26,bw,o,'#ffd32a','CH1  UART TX  115200 8N1');
+wave([1,0],H*.35,18,bw/2,o,'#00d4ff','CH2  I2C SCL');wave(SDA,H*.45,18,bw,o,'#ff5fd2','CH3  I2C SDA');
+wave([0,1],H*.6,18,bw/2,o,'#00e5a0','CH4  SPI SCK');wave(MO,H*.7,18,bw,o,'#ffb020','CH5  SPI MOSI');
+wave(CB.map(b=>b?1:.5),H*.87,30,bw,o,'#ff6b6b','CH6  CAN H / CAN L');wave(CB.map(b=>b?0:.5),H*.87,30,bw,o,'#6bb5ff');
+M.strokeStyle='rgba(255,255,255,.25)';M.setLineDash([6,6]);M.beginPath();M.moveTo(W*.62,0);M.lineTo(W*.62,H);M.stroke();M.restore()}
+function spr(w,h,fn){const o=document.createElement('canvas');o.width=w;o.height=h;x=o.getContext('2d');x.translate(w/2,h/2);fn();x=M;return o}
+const tx=(s,col)=>()=>{x.fillStyle=col;x.font='15px monospace';x.textAlign='center';x.fillText(s,0,5)};
+const SP=[spr(70,40,()=>smd(0,0,26,12,0,1)),spr(70,40,()=>smd(0,0,26,12,0,0)),spr(80,80,()=>elco(0,0,24)),spr(150,130,()=>chip(0,0,70,50,5,'MCU',7,0,1)),
+spr(70,70,()=>glow(0,0,32,'rgba(0,229,160,.9)')),spr(70,70,()=>glow(0,0,32,'rgba(255,176,32,.9)')),spr(70,70,()=>glow(0,0,32,'rgba(0,212,255,.8)')),
+spr(130,26,tx('0b10110100','rgba(0,229,160,.9)')),spr(130,26,tx('0xDEADBEEF','rgba(255,176,32,.9)')),spr(130,26,tx('SDA · SCL','rgba(0,212,255,.9)'))];
+const FL=[];let cache={},cs=[],sy=0,mxp=0,sm=0,hi=-1;
+function initFl(){FL.length=0;seed=base+5;for(let i=0;i<26;i++)FL.push({s:(R()*SP.length)|0,x:R()*W,y:R()*H,d:.2+R()*.9,vx:(R()-.5)*16,vy:-(5+R()*14),r:R()*6.28,vr:(R()-.5)*.25,p:R()*6.28})}
+function floats(t){const mw=W+200,mh=H+200;for(const f of FL){const sp=SP[f.s],sc=.5+f.d*.8;
+const px=(((f.x+f.vx*t*f.d+Math.sin(t*.4+f.p)*24)%mw)+mw)%mw-100,py=(((f.y+f.vy*t*f.d-sy*f.d*.45)%mh)+mh)%mh-100;
+M.save();M.globalAlpha=.25+f.d*.55;M.translate(px,py);if(f.s<4)M.rotate(f.r+f.vr*t);M.scale(sc,sc);M.drawImage(sp,-sp.width/2,-sp.height/2);M.restore()}}
+function ensure(i){if(i<0||i>=N||cache[i])return;seed=base+i*7919;const p=PAL[i%5];
+cache[i]=TY[i]=='b'?board(p):TY[i]=='h'?hexs():scopeBg();
+Object.keys(cache).forEach(k=>{if(Math.abs(k-i)>1)delete cache[k]})}
+function meas(){cs=[...document.querySelectorAll('main > section')].map(e=>e.offsetTop+e.offsetHeight/2)}
+function pos(){const y=scrollY+H*.5;if(y<=cs[0])return 0;for(let i=0;i<N-1;i++)if(y<cs[i+1])return i+(y-cs[i])/(cs[i+1]-cs[i]);return N-1}
+const cl=(v,l)=>Math.min(0,Math.max(-l,v));
+function draw(i,al,t,s){ensure(i);const o=cache[i];if(!o||al<.01)return;
+const u=Math.min(1,Math.max(0,(s-(i-1))/2)),dr=RM?0:Math.sin(t*.35+i)*10;M.globalAlpha=al;
+M.drawImage(o.b,-40+mxp*14+dr,cl(-u*(o.b.height-H)+dr,o.b.height-H));
+if(o.f)M.drawImage(o.f,-40+mxp*34-dr,cl(-u*(o.f.height-H)-dr*1.5,o.f.height-H));
+if(o.live)scope(al,t);M.globalAlpha=1}
+const BG=[];for(let i=1;i<=10;i++){const im=new Image();im.onload=()=>BG.push(im);im.src='assets/bg/'+i+'.jpg'}
+function photo(k,al){if(!BG.length||al<.01)return;const im=BG[(k+base)%BG.length],sc=Math.max(W/im.width,H/im.height)*1.15;
+M.globalAlpha=al;M.drawImage(im,(W-im.width*sc)/2+mxp*20,(H-im.height*sc)/2-(sy*.05)%40,im.width*sc,im.height*sc)}
+let fc=0;
+function frame(ts){const t=RM?0:ts/1000;sy=scrollY;if(++fc%90==0)meas();
+sm+=(pos()-sm)*(RM?1:.12);mxp+=(tgt-mxp)*.06;
+const i=Math.min(N-2,Math.floor(sm)),f=Math.min(1,Math.max(0,(sm-i-.3)/.4)),e=f*f*(3-2*f);
+M.globalAlpha=1;M.fillStyle='#050a09';M.fillRect(0,0,W,H);
+draw(i,1,t,sm);if(e>.001)draw(i+1,e,t,sm);
+if(BG.length){M.save();M.globalCompositeOperation='screen';photo(i,(1-e)*.32);if(e>.001)photo(i+1,e*.32);M.restore();M.globalAlpha=1}
+floats(t);const k=Math.round(sm);if(k!==hi){hi=k;hud.textContent='// view '+(k+1)+'/'+N+' · '+NM[k]}
+if(!RM)requestAnimationFrame(frame)}
+let tgt=0;addEventListener('pointermove',e=>{tgt=e.clientX/innerWidth*2-1});
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;cache={};meas();initFl();sm=pos()}
+size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)requestAnimationFrame(frame)},250)});
+if(RM)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+addEventListener('load',()=>{meas()});requestAnimationFrame(frame);
+})();
+/* typewriter */
+(function(){const w=['I BUILD Embedded Systems','I WRITE Embedded C','I WORK WITH CAN · UART · I2C · SPI','I DEBUG at the bit level'],el=document.getElementById('tw');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=w[0];return}
+let i=0,j=0,d=0;(function t(){const s=w[i];el.textContent=s.slice(0,j);
+if(!d&&j++==s.length){d=1;return setTimeout(t,1600)}
+if(d&&--j==0){d=0;i=(i+1)%w.length}setTimeout(t,d?35:70)})()})();
+/* reveal */
+const o=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting){v.target.classList.add('on');o.unobserve(v.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>o.observe(e));
+/* contact form -> mailto */
+document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();
+const n=document.getElementById('n').value,e=document.getElementById('e').value,m=document.getElementById('m').value;
+location.href='mailto:manjunathah735@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+' ('+e+')')});
+</script></body></html>
